@@ -10,6 +10,9 @@ Create an SQLite3 database on SPIFFS and execute `PRAGMA integrity_check`.
 - Comment out this define   
 	```#define SQLITE_OMIT_INTEGRITY_CHECK          1```   
 
+- Build this project
+	```idf.py flash monitor```   
+
 # Logging output
 ```
 I (376) main_task: Started on CPU0
