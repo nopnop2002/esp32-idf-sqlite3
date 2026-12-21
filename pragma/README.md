@@ -12,6 +12,8 @@ Create an SQLite3 database on SPIFFS and execute `PRAGMA integrity_check`.
 
 - Build this project   
 	```idf.py flash monitor```   
+
+- Logging   
 	```
 	I (376) main_task: Started on CPU0
 	I (376) main_task: Calling app_main()
