@@ -12,21 +12,19 @@ Create an SQLite3 database on SPIFFS and execute `PRAGMA integrity_check`.
 
 - Build this project   
 	```idf.py flash monitor```   
+	```
+	I (376) main_task: Started on CPU0
+	I (376) main_task: Calling app_main()
+	I (376) MAIN: Initializing SPIFFS
+	I (456) MAIN: Partition size: total: 896321, used: 17068
+	Opened database successfully
+	PRAGMA integrity_check
+	Callback function called: integrity_check = ok
 
-# Logging output
-```
-I (376) main_task: Started on CPU0
-I (376) main_task: Calling app_main()
-I (376) MAIN: Initializing SPIFFS
-I (456) MAIN: Partition size: total: 896321, used: 17068
-Opened database successfully
-PRAGMA integrity_check
-Callback function called: integrity_check = ok
+	Operation done successfully
+	Time taken: 65787
+	All Done
+	I (536) main_task: Returned from app_main()
 
-Operation done successfully
-Time taken: 65787
-All Done
-I (536) main_task: Returned from app_main()
-
-Done
-```
+	Done
+	```
