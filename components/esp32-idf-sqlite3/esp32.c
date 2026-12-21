@@ -572,6 +572,9 @@ int esp32_FileControl(sqlite3_file *id, int op, void *arg)
 	esp32_file *file = (esp32_file*) id;
 
 	dbg_printf("esp32_FileControl:\n");
+	if (op == SQLITE_FCNTL_PRAGMA) {
+		return SQLITE_NOTFOUND;
+	}
 	return SQLITE_OK;
 }
 
