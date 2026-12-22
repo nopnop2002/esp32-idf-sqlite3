@@ -2,7 +2,7 @@
 
 Create an SQLite3 database on SPIFFS and execute `PRAGMA`.   
 
-# How to enable PRAGMA integrity_check
+# How to enable PRAGMA
 
 - Edit this file   
 	```components/esp32-idf-sqlite3/config_ext.h.```   
