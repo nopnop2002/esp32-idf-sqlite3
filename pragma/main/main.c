@@ -1,9 +1,6 @@
 /*
-	Example of PRAGMA integrity_check.
-	You need to edit this file.
-	components/esp32-idf-sqlite3/config_ext.h.
-	You need to comment out this define.
-	#define SQLITE_OMIT_INTEGRITY_CHECK          1
+	This example creates one databases on SPIFFS.
+	Execute a PRAGMA statement.
 */
 #include <stdio.h>
 #include <sys/unistd.h>
@@ -28,7 +25,30 @@ void sqlite(void *pvParameter) {
 	if (db_open(db_name, &db))
 		vTaskDelete(NULL);
 
-	int rc = db_exec(db, "PRAGMA integrity_check");
+	int rc = db_exec(db, "CREATE TABLE IF NOT EXISTS user (name text, age integer, address text);");
+	if (rc != SQLITE_OK) {
+		vTaskDelete(NULL);
+	}
+
+	rc = db_exec(db, "CREATE INDEX IF NOT EXISTS nameindex on user(name);");
+	if (rc != SQLITE_OK) {
+		vTaskDelete(NULL);
+	}
+
+	printf("\n----- Execute PRAGMA integrity_check -----\n");
+	rc = db_exec(db, "PRAGMA integrity_check");
+	if (rc != SQLITE_OK) {
+		vTaskDelete(NULL);
+	}
+
+	printf("\n----- Execute PRAGMA table_info -----\n");
+	rc = db_exec(db, "PRAGMA table_info(user)");
+	if (rc != SQLITE_OK) {
+		vTaskDelete(NULL);
+	}
+
+	printf("\n----- Execute PRAGMA index_list -----\n");
+	rc = db_exec(db, "PRAGMA index_list(user)");
 	if (rc != SQLITE_OK) {
 		vTaskDelete(NULL);
 	}

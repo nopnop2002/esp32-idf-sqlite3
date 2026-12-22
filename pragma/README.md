@@ -1,6 +1,6 @@
-# Sqlite3 PRAGMA integrity_check example
+# Sqlite3 PRAGMA example
 
-Create an SQLite3 database on SPIFFS and execute `PRAGMA integrity_check`.   
+Create an SQLite3 database on SPIFFS and execute `PRAGMA`.   
 
 # How to enable PRAGMA integrity_check
 
@@ -9,24 +9,63 @@ Create an SQLite3 database on SPIFFS and execute `PRAGMA integrity_check`.
 
 - Comment out this define   
 	```#define SQLITE_OMIT_INTEGRITY_CHECK          1```   
+	```#define SQLITE_OMIT_SCHEMA_PRAGMAS           1```   
 
 - Build this project   
 	```idf.py flash monitor```   
 
-- Logging   
-	```
-	I (376) main_task: Started on CPU0
-	I (376) main_task: Calling app_main()
-	I (376) MAIN: Initializing SPIFFS
-	I (456) MAIN: Partition size: total: 896321, used: 17068
-	Opened database successfully
-	PRAGMA integrity_check
-	Callback function called: integrity_check = ok
+#  Logging   
+```
+Opened database successfully
+CREATE TABLE IF NOT EXISTS user (name text, age integer, address text);
+Operation done successfully
+Time taken: 169190
+CREATE INDEX IF NOT EXISTS nameindex on user(name);
+Operation done successfully
+Time taken: 111189
 
-	Operation done successfully
-	Time taken: 65787
-	All Done
-	I (536) main_task: Returned from app_main()
+----- Execute PRAGMA integrity_check -----
+PRAGMA integrity_check
+Callback function called: integrity_check = ok
 
-	Done
-	```
+Operation done successfully
+Time taken: 18112
+
+----- Execute PRAGMA table_info -----
+PRAGMA table_info(user)
+Callback function called: cid = 0
+name = name
+type = text
+notnull = 0
+dflt_value = NULL
+pk = 0
+
+Callback function called: cid = 1
+name = age
+type = integer
+notnull = 0
+dflt_value = NULL
+pk = 0
+
+Callback function called: cid = 2
+name = address
+type = text
+notnull = 0
+dflt_value = NULL
+pk = 0
+
+Operation done successfully
+Time taken: 29778
+
+----- Execute PRAGMA index_list -----
+PRAGMA index_list(user)
+Callback function called: seq = 0
+name = nameindex
+unique = 0
+origin = c
+partial = 0
+
+Operation done successfully
+Time taken: 10508
+All Done
+```
